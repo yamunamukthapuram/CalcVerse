@@ -1,0 +1,231 @@
+:root {
+  --bg: #f7f3ee;
+  --card: #fffaf5;
+  --text: #2f2b28;
+  --muted: #6b645e;
+  --accent: #8b7d6b;
+  --accent-2: #d9cfc3;
+  --glass: rgba(255, 255, 255, 0.6);
+  --header-border: rgba(0,0,0,0.04);
+  --shadow-1: rgba(16,16,16,0.04);
+}
+
+[data-theme='dark'] {
+  --bg: #0f1113;
+  --card: #121314;
+  --text: #efece6;
+  --muted: #c8bfb6;
+  --accent: #bfae9a;
+  --accent-2: #6b6257;
+  --glass: rgba(255, 255, 255, 0.04);
+  --header-border: rgba(255,255,255,0.04);
+  --shadow-1: rgba(0,0,0,0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #__next { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', Inter, system-ui, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: linear-gradient(180deg, var(--card), var(--glass));
+  padding: 20px;
+  border-right: 1px solid var(--header-border);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brand { display:flex; gap:12px; align-items:center; }
+.logo {
+  width:48px; height:48px; border-radius:10px;
+  background: linear-gradient(180deg,var(--accent),var(--accent-2));
+  display:flex; align-items:center; justify-content:center;
+  color: white; font-weight:700;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.brand-name { font-weight:700; color:var(--text); }
+.brand-sub { font-size:12px; color:var(--muted); }
+
+/* Nav buttons */
+.nav { display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+.nav-btn {
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.nav-btn:hover { background: var(--glass); }
+.nav-btn.active { background: linear-gradient(180deg,var(--accent),var(--accent-2)); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+
+/* Footer small text */
+.sidebar-foot { margin-top:auto; font-size:12px; color:var(--muted); }
+
+/* Main area */
+.main-area { flex:1; display:flex; flex-direction:column; }
+
+/* Header */
+.header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 24px; border-bottom: 1px solid var(--header-border);
+  background: transparent;
+}
+.app-title { margin:0; font-size:1.1rem; color:var(--text); }
+
+/* Content */
+.content { padding:24px; }
+.workspace { max-width:1000px; margin:0 auto; }
+
+/* Tabs and actions */
+.tools-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:12px; flex-wrap:wrap; }
+.tool-tabs button {
+  margin-right:8px; padding:8px 12px; border-radius:8px; border:none;
+  background:transparent; cursor:pointer; color:var(--muted); font-weight:700;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.tool-tabs button:hover { background: var(--glass); color: var(--text); }
+.tool-tabs .active { background: linear-gradient(180deg,var(--accent),var(--accent-2)); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+
+.actions { display:flex; gap:8px; align-items:center; }
+
+/* Generic buttons */
+.btn {
+  padding:8px 12px; border-radius:10px;
+  background: linear-gradient(180deg,var(--accent),var(--accent-2));
+  border:none; color:white; cursor:pointer; font-weight:600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.btn.ghost {
+  background: transparent; border:1px solid var(--header-border); color:var(--text);
+}
+
+/* Cards / Inputs / Form */
+.card { background:var(--card); padding:18px; border-radius:12px; box-shadow:0 10px 30px var(--shadow-1); }
+.card.primary { margin-top:6px; }
+.label { font-weight:600; color:var(--muted); display:block; margin-bottom:8px; }
+.input {
+  width:100%; padding:12px 14px; border-radius:10px;
+  border:1px solid rgba(0,0,0,0.04); margin-bottom:12px; background:transparent;
+  color:var(--text);
+}
+
+/* Rows / small elements */
+.row { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.small { padding:8px 10px; border-radius:8px; }
+.range-inputs { align-items:center; gap:8px; }
+.arrow { margin:0 8px; color:var(--muted); }
+
+/* Results / history */
+.result-area { margin-top:12px; padding:12px; background:transparent; border-radius:8px; }
+.result-header { font-weight:700; color:var(--muted); margin-bottom:6px; }
+.result-value { font-size:1.1rem; font-weight:600; margin-bottom:8px; color:var(--text); }
+.latex-area { background:transparent; padding:6px; border-radius:8px; }
+.error { color:#b00020; margin-top:8px; }
+.plot-wrap { margin-top:14px; }
+.history-list { margin-top:12px; display:flex; flex-direction:column; gap:10px; }
+.history-item { padding:10px; border-radius:8px; background:var(--glass); display:flex; justify-content:space-between; align-items:center; }
+.h-expr { font-weight:600; color:var(--text); }
+.h-meta { font-size:12px; color:var(--muted); }
+
+/* Small responsive tweaks */
+@media (max-width:900px) {
+  .sidebar { display:none; }
+  .app-shell { flex-direction:column; }
+  .workspace { padding:12px; }
+}
+
+/* ===================================================
+   Dark Mode Toggle Button (real selectors + visible)
+   =================================================== */
+
+/* Default look for theme toggle if it exists in header .actions */
+#theme-toggle {
+  background: linear-gradient(180deg,var(--accent),var(--accent-2));
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family: inherit;
+}
+
+/* If you prefer a smaller pill style for header */
+#theme-toggle.pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight:600;
+}
+
+/* hover / focus */
+#theme-toggle:hover, #theme-toggle:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* pressed */
+#theme-toggle:active { transform: translateY(0); }
+
+/* small icon inside (if present) */
+#theme-toggle .icon {
+  width:18px; height:18px; display:inline-block;
+  border-radius:4px; background: rgba(255,255,255,0.15);
+}
+
+/* Ensure header buttons remain visible in dark mode */
+[data-theme='dark'] .nav-btn,
+[data-theme='dark'] .tool-tabs button,
+[data-theme='dark'] .btn.ghost {
+  color: var(--muted);
+}
+
+/* Improve contrast for active nav tabs in dark */
+[data-theme='dark'] .nav-btn.active,
+[data-theme='dark'] .tool-tabs .active {
+  background: linear-gradient(180deg,var(--accent),var(--accent-2));
+  color: #121212; /* dark text over light accent for legibility */
+  box-shadow: 0 8px 26px rgba(0,0,0,0.45);
+}
+
+/* Make subtle separation for header/content in dark */
+[data-theme='dark'] .header { background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent); }
+
+/* small accessibility tweak: focus outlines */
+button:focus, .nav-btn:focus, .tool-tabs button:focus {
+  outline: 3px solid rgba(139,125,107,0.16);
+  outline-offset: 2px;
+}
+
+/* keep inputs readable in dark */
+[data-theme='dark'] .input { border: 1px solid rgba(255,255,255,0.04); color:var(--text); background: transparent; }
+
+/* keep card shadows visible in dark */
+.card { box-shadow: 0 10px 30px var(--shadow-1); }
